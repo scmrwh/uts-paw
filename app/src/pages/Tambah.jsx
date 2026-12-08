@@ -8,7 +8,7 @@ const AWAL = {
   kategori: 'Makanan Utama', 
   daerahAsal: '', 
   waktuMasak: '', 
-  tingkatKesulitan: 'mudah' 
+  tingkatKesulitan: 'Mudah' 
 }
 
 export default function Tambah() {
@@ -19,16 +19,23 @@ export default function Tambah() {
 
   const ubah = (e) => setForm({ ...form, [e.target.name]: e.target.value })
 
-  const simpan = (e) => {
+  const simpan = async (e) => {
     e.preventDefault()
     if (form.judul.trim().length < 3) {
       setGalat('Judul wajib diisi, minimal 3 karakter.')
       return
     }
-    tambah({ ...form, judul: form.judul.trim() })
-    navigate('/koleksi')
+    
+    // Panggil API lewat fungsi tambah 
+    const sukses = await tambah({ ...form, judul: form.judul.trim() })
+    
+    if (sukses) {
+      navigate('/koleksi')
+    } else {
+      setGalat('Gagal menyimpan ke database. Pastikan server backend menyala.')
+    }
   }
-
+  
   return (
     <form className="formulir" onSubmit={simpan} noValidate>
       <h1>Tambah Resep</h1>
@@ -49,13 +56,13 @@ export default function Tambah() {
       <input id="daerahAsal" name="daerahAsal" value={form.daerahAsal} onChange={ubah} />
 
       <label htmlFor="waktuMasak">Waktu Masak</label>
-      <input id="waktuMasak" name="waktuMasak" type="number" value={form.waktuMasak} onChange={ubah} />
+      <input id="waktuMasak" name="waktuMasak" type="text" placeholder="Contoh: 45 menit" value={form.waktuMasak} onChange={ubah} />
 
       <label htmlFor="tingkatKesulitan">Tingkat Kesulitan</label>
       <select id="tingkatKesulitan" name="tingkatKesulitan" value={form.tingkatKesulitan} onChange={ubah}>
-        <option value="mudah">Mudah</option>
-        <option value="sedang">Sedang</option>
-        <option value="sulit">Sulit</option>
+        <option value="Mudah">Mudah</option>
+        <option value="Sedang">Sedang</option>
+        <option value="Sulit">Sulit</option>
       </select>
 
       <button type="submit">Simpan</button>
