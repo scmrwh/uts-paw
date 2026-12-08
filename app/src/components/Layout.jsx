@@ -11,10 +11,10 @@ const MENU = [
 
 export default function Layout() {
   return (
-    <div id="kerangka-utama" className="kerangka">
+    <div id="app-container" className="kerangka">
       <header className="kepala">
-        <strong>Resep Masakan Nusantara</strong>
-        <nav id="menu-utama" className="menu" aria-label="Navigasi utama">
+        <strong>Daftar Resep </strong>
+        <nav className="menu">
           {MENU.map(({ ke, label }) => (
             <NavLink key={ke} to={ke} end={ke === '/'}>
               {label}
@@ -22,12 +22,10 @@ export default function Layout() {
           ))}
         </nav>
       </header>
-      <main id="isi-utama" className="isi">
+      <main id="main-content" className="isi">
         <Outlet />
       </main>
-      <footer className="kaki" data-skema="k7.2">
-        UTS Pengembangan Aplikasi Web · Resep Masakan Nusantara
-      </footer>
+      <footer id="site-footer" className="kaki">Ujian Tengah Semester Pengembangan Aplikasi Web</footer>
     </div>
   )
 }

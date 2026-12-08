@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { KoleksiContext, VERSI_SKEMA } from './koleksiContext.js'
+import { KoleksiContext } from './koleksiContext.js'
 import useLocalStorage from '../hooks/useLocalStorage.js'
 
 export function KoleksiProvider({ children }) {
@@ -9,7 +9,7 @@ export function KoleksiProvider({ children }) {
 
   useEffect(() => {
     if (items !== null) return
-    async function muatKoleksiAwalK7() {
+    async function muat() {
       try {
         const res = await fetch(`${import.meta.env.BASE_URL}data/koleksi.json`)
         if (!res.ok) throw new Error(`Gagal memuat data (status ${res.status})`)
@@ -20,14 +20,14 @@ export function KoleksiProvider({ children }) {
         setLoading(false)
       }
     }
-    muatKoleksiAwalK7()
+    muat()
   }, [items, setItems])
 
   const tambah = (item) => setItems((lama) => [...(lama ?? []), { ...item, id: String(Date.now()) }])
   const hapus = (id) => setItems((lama) => lama.filter((item) => item.id !== id))
 
   return (
-    <KoleksiContext.Provider value={{ items: items ?? [], loading, error, tambah, hapus, versiSkema: VERSI_SKEMA }}>
+    <KoleksiContext.Provider value={{ items: items ?? [], loading, error, tambah, hapus }}>
       {children}
     </KoleksiContext.Provider>
   )
