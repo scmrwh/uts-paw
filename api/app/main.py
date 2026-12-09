@@ -1,3 +1,4 @@
+from .ai_service import minta_saran_kategori, SaranKategori
 from typing import Annotated
 from fastapi import FastAPI, Depends, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
@@ -80,3 +81,10 @@ def delete_item(id: int, db: DB):
     db.delete(item)
     db.commit()
     return None
+
+class JudulIn(BaseModel):
+    judul: str
+
+@app.post("/ai/saran-kategori", response_model=SaranKategori)
+async def saran_kategori(data: JudulIn):
+    return await minta_saran_kategori(data.judul)
